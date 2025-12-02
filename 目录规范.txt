@@ -1,0 +1,63 @@
+Project_Root/
+│
+├── auth.py                  # 【锁】加密程序
+├── main.py                  # 【程序入口】注册9个导航菜单，管理页面路由与生命周期
+├── config.py                # 【配置中心】配色方案、全局设置、数据仓库(ProjectState)
+├── prompts.py               # 【指令库】存放所有 AI 提示词 (含改文V2拆分版、Sora、TTS等)
+├── logo.ico          <--- [A] 给 PyInstaller 打包用
+├── assets/           <--- [B] 给 Flet 运行时用
+│   └── logo.ico      <--- 复制到这里
+│
+├── components/              # 【组件层】通用 UI 控件
+│   ├── __init__.py          # (空文件，标识包)
+│   ├── ui_kit.py            # 基础控件 (AppInput, AppButton, AppCard, AppTitle)
+│   └── media_tool.py        # 媒体组件 (SmartImageUploader, SmartVideoUploader, RefImageManager)
+│
+├── services/                # 【服务层】后端逻辑
+│   ├── __init__.py          # (空文件，标识包)
+│   ├── api_service.py       # [大脑] 文本推理服务 (LLM推理、智能分段、上下文记忆、提示词清洗)
+│   └── media_service.py     # [手脚] 媒体与文件服务 (Sora/Veo/Nano视频绘画、图床上传、文件操作)
+│
+└── views/                   # 【视图层】所有功能页面
+    ├── __init__.py          # (空文件，标识包)
+    │
+    # --- 首页 ---
+    ├── home_view.py     # 首页 (显示日志)
+    │
+    # --- 0. 系统设置 ---
+    ├── settings_view.py     # 设置页 (API Key 管理、指令配置、保存按钮脏检查)
+    │
+    # --- 1. 高级改文 (MVC 架构) ---（暂时不开发）
+    ├── rewrite_view.py      # [View] 页面布局 (含一键重置、双框布局)
+    ├── rewrite_logic.py     # [Controller] 业务逻辑 (自动续写、内容清洗、状态锁)
+    ├── rewrite_ui.py        # [UI] 纯组件 (聊天气泡、章节卡片)
+    │
+    # --- 2. 文案分镜 ---
+    ├── splitter_view.py     # 智能分镜页面 (可伸缩布局)
+    │
+    # --- 3. 提示词推理 (分步工作流) ---
+    ├── storyboard_view.py   # 总容器 (Step1 <-> Step2 切换)
+    ├── step1.py             # 第一步：角色提取
+    ├── step2.py             # 第二步：[组装] 编排主逻辑
+    ├── step2_ui.py          # 第二步：[UI] 列表与表头布局
+    ├── step2_logic.py       # 第二步：[逻辑] 批量生成与补全
+    │
+    # --- 4. 漫剧剧本 (占位) ---（暂时不开发）
+    ├── comic_view.py        # 待开发页面
+    │
+    # --- 5. Sora2 视频 (模块化拆分) ---
+    ├── media_view.py        # 总容器 (管理 Tabs 和 任务增删)
+    ├── media_img2vid.py     # 子页面：图生视频
+    ├── media_char.py        # 子页面：视频角色视频
+    ├── media_remix.py       # 子页面：视频续作 (PID输入)
+    │
+    # --- 6. Veo3 视频 ---
+    ├── veo_view.py          # Veo 视频页 (首尾帧/参考图模式、顺序逻辑锁)
+    │
+    # --- 7. Nano 绘画 ---
+    ├── nano_view.py         # Nano 绘画页 (多图参考、Pro模型联动)
+    │
+    # --- 8. 多人配音 Json (分步流) ---
+    ├── tts_view.py          # 总容器
+    ├── tts_step1.py         # 第一步：生成 (智能分段、多线程、一键补全+清洗、违规兜底)
+    └── tts_step2.py         # 第二步：校验 (差异审计、多余/缺失检测)
